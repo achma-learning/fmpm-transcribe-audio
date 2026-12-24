@@ -8,7 +8,7 @@
 
 ## What it is
 
-About 700 hours of recorded lectures from S2 to S9, transcribed in French and sorted by module. It's for FMPM students who would rather search a lecture than scrub through a two-hour video to find one sentence.
+About 700 hours of recorded lectures from S2 to S9, transcribed in French and sorted by module. It's for FMPM students who would rather search a lecture than scrub through a long video to find one sentence.
 
 Every lecture comes in two versions: one **with timestamps**, to jump to the right moment in the video, and one as **clean text**, to read or feed to NotebookLM, Claude or Gemini. The files are stored here in the repo, so they stay available even if the transcription service deletes its copies.
 
