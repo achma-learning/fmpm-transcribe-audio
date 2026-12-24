@@ -1,5 +1,5 @@
 # FMPM Transcribe Audio — AI Context File
-_Last synced: 2026-12-24 @ b0276ea_
+_Last synced: 2026-12-24 @ 3910b2b_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a backup library of 1,071 medical school lectures turned into text, with a wiki that sorts them by the official S1–S10 programme and a searchable web page.
@@ -97,7 +97,7 @@ There is nothing to install or build just to use it.
 - `LICENSE` is MIT, which is written for code. _Not yet figured out:_ what terms apply to the lecture content itself.
 
 ## 7. Current State
-- **Last shipped:** December 2026, files sorted into `scripts/`, `userscripts/`, `docs/`, `link-exports/`; wiki added and organised by the official programme; this file and the README written. Before that, April 2026: full TurboScribe export and site refresh.
+- **Last shipped:** December 2026, files sorted into `scripts/`, `userscripts/`, `docs/`, `link-exports/`; wiki added and organised by the official programme; this file and the README written; `CLAUDE.md` added, which only points here. Before that, April 2026: full TurboScribe export and site refresh.
 - **Working on now:** _Not yet figured out_
 - **Next up:**
   1. Redo the empty `S5-anapath1` lecture 10.
