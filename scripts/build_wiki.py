@@ -324,7 +324,7 @@ def write_module(module):
     page = module.page
 
     def bundle(label, folder):
-        """The original zip if we have it (one click, works on the site too), else the folder."""
+        """The original zip if we have it (one click), else the folder."""
         zipped = ZIPS / f"{folder.name}.zip"
         return link(label, zipped if zipped.exists() else folder, page)
 

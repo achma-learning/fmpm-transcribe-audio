@@ -1,0 +1,6 @@
+# GitHub Pages settings. The wiki is read on GitHub, not on the site: Pages rewrites
+# links by scanning every file for every link, and with 28,000 links next to DATA/
+# the build would hit its 10-minute limit and the site would stop updating.
+exclude:
+  - wiki
+  - curriculum
