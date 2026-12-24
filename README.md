@@ -1,40 +1,88 @@
-# don't forget to upload the zip files here
-## later make a website with similar functionnality (give .txt with timestamps) like this : https://turboscribe.ai/transcript/8286623314454023525/01-01-moyens-dexploration-en-neuroradiologie-pr-alj
+# FMPM Transcribe Audio
 
-# USED THIS : https://turboscribe.ai/ WITH PLAN 20e for just one month and don't forget to cancel the subscription so you don't pay everymonth, just one month do all the task
-## now try to build a html website with url of the transcribe and download a backup copy in case the server delete your files
-00. imaging this : recording everyday conversation with phone, then give it to ai to summurize and ]**build second brain** and store them in cloud storage ????
-   + advantage never miss a info, but privacy ... (sometimes we laught ...) , so i think the best move is to if you want record then, cut and edit audio file to remove the noise / unneccessary part, then upload and save into cloud
-   0. imaging eveing this : create a claude agent , to do this work with just two things : claude cowork -> installed in pc (put audio file in a folder), use use skill /transcribe-cours , this give you lesson by this , you can upload it to notebookLM
-1. transcibe audio to .md format
-2. ask ai how to transcribe audio, format of transcribing (time stanp) .... or what
-3. use github desktop and host repo locally
-4. use gemini-cli free to analyse file
----
-+ 1. transcribe audio into raw_filename.md (which has identical to audio) +/- alternatevily do manual check if possible
-+ 2a. give the raw_filename.md to ai (claude or gemini-cli), to structure them and build a good prompt to do this (you are a health care expert in medecine, rewrite this data base on ....)
-+ 2b. give it to notebookLM to make audio file
+> 1,071 lectures from the Marrakech medical school (FMPM), turned into text you can search, read and paste into an AI.
 
----
-if have time transcribe (different recording also from different years and organise them into folders)
-alternatively add pdf or word of cours but no primary
----
-if have time add Qe.md files (and analyse all that)
----
-ai for transcribe : open ai whisper :
- + https://openai.com/fr-FR/index/whisper/
- + assembely AI https://www.assemblyai.com
- + TurboScribe.ai
- + Deepgram (Nova-2 Model)
----
-# plan (here using : openAI whisper)
-+ https://www.youtube.com/watch?v=VZS0bDyox_s
-+ see this : https://www.youtube.com/watch?v=ABFqbY_rmEk
-+ see this 2: https://www.youtube.com/watch?v=8SQV-B83tPU
-  + guide : https://kevinstratvert.com/2023/01/19/best-free-speech-to-text-ai-whisper-ai/
-+ transcribe : https://github.com/openai/whisper
-claude ai suggested me to use, open-ai whisper api
-1. install dependecy:
-  + install python: https://www.python.org/downloads/
-   + run this in cmd or terminal "pip install openai pydub"
-  + install ffmpeg (https://www.gyan.dev/ffmpeg/builds/), run this in cmd or terminal, without coping the "" : "winget install ffmpeg"
+**Quick start:** 1. Open the [wiki](./wiki/README.md) · 2. Pick your semester and module · 3. Read the lecture, or download it as text, PDF, Word or subtitles.
+
+![The site, searching for "insuffisance"](./docs/preview.png)
+
+## What it is
+
+About 700 hours of recorded lectures from S2 to S9, transcribed in French and sorted by module and matched to the official programme. It's for FMPM students who would rather search a lecture than scrub through a long video to find one sentence.
+
+Every lecture comes in two versions: one **with timestamps**, to jump to the right moment in the video, and one as **clean text**, to read or feed to NotebookLM, Claude or Gemini. The files are stored here in the repo, so they stay available even if the transcription service deletes its copies.
+
+These are automatic transcriptions. They get medical words wrong sometimes, so check anything important against the course.
+
+## Install & run
+
+To use the transcripts there is nothing to install:
+
+1. Open the [wiki](./wiki/README.md), or search titles on the [site](https://achma-learning.github.io/fmpm-transcribe-audio/).
+2. Pick your semester and module.
+3. Read the lecture there, or download it as text, PDF, Word or subtitles. Whole modules come as a zip.
+
+**Only want the scripts?** The full repo is over 1 GB, so skip the data:
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/achma-learning/fmpm-transcribe-audio.git
+cd fmpm-transcribe-audio
+git sparse-checkout set scripts userscripts docs
+```
+
+**Transcribing your own lectures?** You need Python 3, [ffmpeg](https://ffmpeg.org/download.html) and a paid OpenAI API key:
+
+```bash
+pip install openai pydub
+pip install audioop-lts    # only on Python 3.13 or newer
+```
+
+No budget? The [Google Colab guide](./docs/whisper-colab-free.md) does it for free.
+
+## Usage
+
+You're revising childhood asthma. Open the [S7 programme](./wiki/programme/S7.md), find *Asthme de l'enfant et du nourrisson* and click its transcript. The page has the full text, and the timestamped file starts like this:
+
+```text
+(0:00 - 0:28)
+Ce cours va aborder une pathologie chronique, très fréquente, à savoir l'asthme
+de l'enfant et du nourrissant. L'asthme est une maladie inflammatoire chronique
+caractérisée par son polymorphisme clinique éthiologique et évolutif. [...]
+```
+
+(See "nourrissant"? That's what we mean by "check it against the course".)
+
+To transcribe a folder of your own videos, run these in order:
+
+```bash
+python scripts/convert/convert_vid2mp3_mono.py       # videos -> small MP3s
+python scripts/transcribe/transcribe_launcher.py     # paste your key, choose folders
+python scripts/transcribe/transcribe_all.py          # MP3s -> one .md per lecture
+```
+
+When the launcher asks to update the key in the script, answer **No**. It works without it.
+
+### Using TurboScribe? Two userscripts
+
+They run in Tampermonkey or Violentmonkey, and add buttons to your TurboScribe dashboard:
+
+- [Install: bulk export](https://github.com/achma-learning/fmpm-transcribe-audio/raw/main/userscripts/turboscribe-bulk-export.user.js) downloads every folder in all six formats, with and without timestamps. It takes some time, but it works.
+- [Install: share links](https://github.com/achma-learning/fmpm-transcribe-audio/raw/main/userscripts/turboscribe-share-links.user.js) collects every share link and builds a searchable page like the one above.
+
+## What's new
+
+**December 2026**: the [wiki](./wiki/README.md). It lists all 1,310 official lessons from S1 to S10, 880 of them with a transcript you can read right there. S1 and S10 have no recordings yet.
+
+## Why I built this
+
+I wanted the lectures as text, not as hours of video. The cheapest way was to pay TurboScribe 20€ for just one month, do all the transcribing, and not forget to cancel. But then the files sit on someone else's server, so this is the backup copy in case they get deleted.
+
+## License
+
+MIT, see [`LICENSE`](./LICENSE).
+
+## See also
+
+- [`CONTEXT.md`](./CONTEXT.md): for AI assistants joining the project
+- [`docs/original-notes.md`](./docs/original-notes.md): my raw notes and ideas, including the "second brain" one
+- [`docs/video-sources.md`](./docs/video-sources.md): where the lecture videos come from

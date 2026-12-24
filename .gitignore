@@ -1,0 +1,11 @@
+# The launcher writes your OpenAI key here in plain text. This repo is public.
+.transcribe_config
+.env
+
+# Leftovers if a transcription run is interrupted
+temp_chunk_*.mp3
+
+# Windows "downloaded from the internet" markers (contain signed TurboScribe URLs)
+*Zone.Identifier
+
+__pycache__/
