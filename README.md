@@ -2,13 +2,13 @@
 
 > 1,071 lectures from the Marrakech medical school (FMPM), turned into text you can search, read and paste into an AI.
 
-**Quick start:** 1. Open the [wiki](./wiki/README.md) · 2. Pick your semester and module · 3. Download the lecture as text, PDF, Word or subtitles.
+**Quick start:** 1. Open the [wiki](./wiki/README.md) · 2. Pick your semester and module · 3. Read the lecture, or download it as text, PDF, Word or subtitles.
 
 ![The site, searching for "insuffisance"](./docs/preview.png)
 
 ## What it is
 
-About 700 hours of recorded lectures from S2 to S9, transcribed in French and sorted by module. It's for FMPM students who would rather search a lecture than scrub through a long video to find one sentence.
+About 700 hours of recorded lectures from S2 to S9, transcribed in French and sorted by module and matched to the official programme. It's for FMPM students who would rather search a lecture than scrub through a long video to find one sentence.
 
 Every lecture comes in two versions: one **with timestamps**, to jump to the right moment in the video, and one as **clean text**, to read or feed to NotebookLM, Claude or Gemini. The files are stored here in the repo, so they stay available even if the transcription service deletes its copies.
 
@@ -20,14 +20,14 @@ To use the transcripts there is nothing to install:
 
 1. Open the [wiki](./wiki/README.md), or search titles on the [site](https://achma-learning.github.io/fmpm-transcribe-audio/).
 2. Pick your semester and module.
-3. Download one lecture, or the whole module as a zip.
+3. Read the lecture there, or download it as text, PDF, Word or subtitles. Whole modules come as a zip.
 
 **Only want the scripts?** The full repo is over 1 GB, so skip the data:
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/achma-learning/fmpm-transcribe-audio.git
 cd fmpm-transcribe-audio
-git sparse-checkout set scripts userscripts docs wiki
+git sparse-checkout set scripts userscripts docs
 ```
 
 **Transcribing your own lectures?** You need Python 3, [ffmpeg](https://ffmpeg.org/download.html) and a paid OpenAI API key:
@@ -41,7 +41,7 @@ No budget? The [Google Colab guide](./docs/whisper-colab-free.md) does it for fr
 
 ## Usage
 
-You're revising childhood asthma. Open [S7 · Pédiatrie](./wiki/S7-pediatrie.md), take the first lecture, and the timestamped version starts like this:
+You're revising childhood asthma. Open the [S7 programme](./wiki/programme/S7.md), find *Asthme de l'enfant et du nourrisson* and click its transcript. The page has the full text, and the timestamped file starts like this:
 
 ```text
 (0:00 - 0:28)
@@ -71,7 +71,7 @@ They run in Tampermonkey or Violentmonkey, and add buttons to your TurboScribe d
 
 ## What's new
 
-**December 2026**: the [wiki](./wiki/README.md), with direct downloads for every lecture. The site only links to TurboScribe.
+**December 2026**: the [wiki](./wiki/README.md). It lists all 1,310 official lessons from S1 to S10, 880 of them with a transcript you can read right there. S1 and S10 have no recordings yet.
 
 ## Why I built this
 
